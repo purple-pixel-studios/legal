@@ -3,12 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>隐私政策 — Zonu AI(草案)</title>
+<title>隐私政策 — Zonu AI</title>
 <!-- DRAFT 2 (2026-10-28): S4 additions (statistics, ads, subscriptions, Google sign-in) translated from the en page by the doc-writer; NOT reviewed by a native speaker (SR-1) and not by counsel.
      DRAFT 1 (2026-10-04) — not reviewed by counsel; nothing here is legal advice (GC-1, ADR-63).
      DRAFT 3 (2026-11-10): model provider Google Gemini -> Anthropic for replies, safety checks and memory extraction (ADR-77 (d)); the Anthropic terms come from docs/research/R15-model-choice.md section 3.5 (web research, not verified by counsel); the localized pages carry the change translated by the doc-writer, not reviewed by a native speaker or counsel.
      DRAFT 4 (2026-11-10, TEEN-13, ADR-97 (b)): audience 18+ -> 13+ with a teen section, mirrored from the English page (docs/legal/site/privacy/index.html); the translation is by the doc-writer, not reviewed by a native speaker or counsel. Nothing here is legal advice.
      DRAFT 5 (2026-11-10): the Anthropic-terms confirmation markers were resolved from Anthropic's published terms (privacy.claude.com articles 7996866 and 7996868; platform.claude.com data-residency and api-and-data-retention pages), with no counsel, under ADR-113; not reviewed by counsel; SB 243 §22604 minor-suitability line added to the Children section.
+     DRAFT 6 (2026-11-15, ADR-126 consequence (e)): age answer is a typed number that is never stored (band only); the remembered Google account (name and e-mail, device only; built in ONB-SIGNIN-V3, spec 2026-11-15-onb-signin-v3-design.md section 5, not yet in the code); the translation is by the doc-writer, not reviewed by a native speaker or counsel. Nothing here is legal advice.
+     DRAFT 7 (2026-11-15, ADR-129): the remembered Google account record is built (ONB-SIGNIN-V3 merged; the ADR-129 snapshot ships with branch onb-return) and also holds a device-only sign-out snapshot (age answer as a pass band, typed name, last character, anonymous-statistics choice; never an under-13 answer) restored for the same Google account; the translation is by the doc-writer, not reviewed by a native speaker or counsel. Nothing here is legal advice.
+     DRAFT 8 (2026-11-15, LEGAL-083-NITS): the device record's retention is stated as built (a later Google sign-in rewrites it without the sign-out snapshot, also the sign-in that restores it for the same account; our server retiring the device removes it) and the record also keeps the Google account identifier (sub), now named; the translation is by the doc-writer, not reviewed by a native speaker or counsel. Nothing here is legal advice.
      Source of truth: persona repo docs/legal/site/privacy/index.html; supersedes docs/legal/privacy-policy-interim.html at publish.
      Owner: the founder (PROD-4/PROD-6). Update trigger: a new data flow, processor, retention rule or deletion path; the S4 SDKs (ads, analytics) landing; a counsel answer.
      Sentry statements: docs/research/R18-crash-reporting.md (Verdict, section 1, section 5) and docs/superpowers/plans/2026-10-04-s3-observability.md (S3 observability plan, on main since f610b54).
@@ -20,16 +23,15 @@
   h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
   h2 { font-size: 1.15rem; margin-top: 2rem; }
   .meta { opacity: 0.75; margin-top: 0; }
-  .draft { border: 2px solid currentColor; padding: 0.5rem 0.75rem; font-weight: 600; }
   table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
   th, td { border: 1px solid #8886; padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
   nav { margin-top: 2rem; }
 </style>
 </head>
 <body>
-<p class="draft">草案——待法律审查。本页说明应用的实际行为，不构成法律意见。</p>
 <h1>隐私政策</h1>
-<p class="meta">Zonu AI · 草案 5 · 2026-11-10</p>
+<!-- DRAFT 13 (2026-11-18, no-counsel rulings, ADR-133): the legal bases per purpose follow docs/research/R23-legal-primary-sources.md (Q1, Q2, Q5) and the DPIA rulings (docs/legal/dpia-memory-chat.md section 8); GDPR Arts. 6(1)(c), 16, 18 and 20 and KVKK Arts. 5(2)(c), (ç), (f), 11 and 14 were checked against the primary texts on 2026-11-18 (verification report: .superpowers/sdd/2026-11-18-legal-markers/legal-cites-verify.md); the Anthropic transfer mechanism rests on a secondary source (R23 line 187); the Türkiye analytics and ads behaviour described here (card first; ads only after the tap for a Turkish device region or app language; no rewarded video for a known Türkiye Play store country and the regional ads bases, ADR-134; supabase/migrations/20261011170000_quota_enforce.sql:26 and 20261028170000_quota_country_hint.sql:26-38; the ads SDK start() is memoised per process, sdk.ts:214-236) is as built in the app lane commit 52876db6 (ADR-133); the translation is by the doc-writer, not reviewed by a native speaker or counsel. Nothing here is legal advice. -->
+<p class="meta">Zonu AI · 版本 13 · 2026-11-18</p>
 
 <p>Zonu AI 让您与历史人物的 AI 演绎对话。这些角色是人工智能，而非真实的人物。本页说明应用及本网站处理哪些数据、哪些方协助我们处理这些数据、我们保存数据多长时间，以及您如何删除数据。其中部分内容描述的功能随本页所对应的应用版本一同发布（年龄确认步骤、账户删除、举报、崩溃报告、匿名统计、广告、Plus 订阅和可选的 Google 登录）；如果您的版本尚未包含某项功能，则该部分内容暂不适用于您。</p>
 
@@ -37,7 +39,7 @@
 <p>本应用由一名个人开发者发布。隐私请求联系邮箱：<a href="mailto:purplepixxelstudios@gmail.com">purplepixxelstudios@gmail.com</a>。权利人和主管机关的内容通知请见<a href="../contact/">联系页面</a>。</p>
 
 <h2>13 岁及以上</h2>
-<p>Zonu AI 面向 13 岁及以上的用户。首次启动时，应用会询问您的年龄段：先向应用商店请求年龄信号，如果没有，则请您选择出生年月。出生年月仅保留在您的设备上，在作出判定后不会被存储。我们的服务器只存储该设备属于成年或青少年（13 至 17 岁）年龄段，以及该回答的来源（商店核实或您自行申报）。服务器无法核实回答是否属实。如果信号或您的回答表明未满 13 岁，应用不会开启聊天。如果应用商店表示仍需核实您的年龄，应用会等待，出生年月选择保持锁定，并在应用被打开或切回前台时重新检查。在 Android 上，商店信号是 Google Play 的 Age Signals；我们用它来判定您的年龄段。对于保持匿名统计开启的成年人，这些统计还会记录应用商店是否核实了年龄，还是由本人自行申报；青少年不发送任何统计。</p>
+<p>Zonu AI 面向 13 岁及以上的用户。首次启动时，应用会询问您的年龄段：先向应用商店请求年龄信号，如果没有，则请您输入年龄（数字）。该数字不会被存储：您的设备和我们的服务器只保留年龄段，不保留该数字。我们的服务器只存储该设备属于成年或青少年（13 至 17 岁）年龄段，以及该回答的来源（商店核实或您自行申报）。服务器无法核实回答是否属实。如果信号或您的回答表明未满 13 岁，应用不会开启聊天，也不显示年龄输入框。如果应用商店表示仍需核实您的年龄，应用会等待，不显示年龄输入框，并在应用被打开或切回前台时重新检查。在 Android 上，商店信号是 Google Play 的 Age Signals；我们用它来判定您的年龄段。对于保持匿名统计开启的成年人，这些统计还会记录应用商店是否核实了年龄，还是由本人自行申报；青少年不发送任何统计。</p>
 
 <h2>如果您为 13 至 17 岁</h2>
 <p>青少年使用同一个应用和同样的角色。区别如下：</p>
@@ -61,14 +63,14 @@
   <li><strong>您的 IP 地址的带密钥哈希</strong>以及每台设备的计数器，仅用于限制同一网络可创建多少个身份、设备可多久更新一次访问，以及网站表单可被使用的频率。我们存储的是带密钥哈希（对 IPv6 而言是 /64 网络的哈希），而不是地址本身。计数器约在两天后清除。</li>
   <li><strong>崩溃和错误报告</strong>（见“谁为我们处理数据”）。</li>
   <li><strong>服务日志</strong>，记录错误和请求状态。我们自己的日志从不包含消息文本。我们的托管服务提供商的基础设施日志会在短时间内记录您的 IP 地址和请求详情（在我们使用的 Supabase 套餐中约为一天）。</li>
-  <li><strong>如果您使用 Google 登录（可选）：</strong>仅限与您的数据关联的 Google 账户标识符，不含您的电子邮件地址或姓名（见“可选的 Google 登录”）。</li>
+  <li><strong>如果您使用 Google 登录（可选）：</strong>仅限与您的数据关联的 Google 账户标识符，我们的服务器不保存您的电子邮件地址或姓名（见“可选的 Google 登录”）。</li>
   <li><strong>如果您订阅 Plus：</strong>我们的服务器保存您的套餐、到期时间、应用商店、该次购买的账单所在国家或地区、免费试用是否已使用以及 RevenueCat 用户编号；付款本身由 Google Play 和 RevenueCat 处理（见“Plus 订阅”）。</li>
   <li><strong>如果您观看激励视频：</strong>仅保存该视频的确认编号及其带来的额外消息数（见“广告”）。</li>
   <li><strong>匿名使用统计</strong>，仅在您允许或您所在地区的规则允许时（见“匿名使用统计”）。</li>
 </ul>
 
 <h2>如何使用</h2>
-<p>我们仅将这些数据用于运行聊天服务、执行免费额度、维护服务安全、处理举报和删除请求、修复崩溃以及防止滥用。您的消息<strong>绝不会被用于训练 AI 模型</strong>。应用包含一个匿名统计 SDK（在欧洲经济区、英国和瑞士，未经您允许不会发送任何内容），以及一个在每日额度页面向符合条件的免费用户展示激励视频时、在任何点击之前就会启动的广告 SDK（见“匿名使用统计”和“广告”）。我们不会将您的消息用于广告。各项目的法律依据：[需律师在发布前确认]。</p>
+<p>我们仅将这些数据用于运行聊天服务、执行免费额度、维护服务安全、处理举报和删除请求、修复崩溃以及防止滥用。您的消息<strong>绝不会被用于训练 AI 模型</strong>。应用包含一个匿名统计 SDK（在欧洲经济区、英国、瑞士和土耳其，未经您允许不会发送任何内容），以及一个在每日额度页面向符合条件的免费用户展示激励视频时、在任何点击之前就会启动的广告 SDK；但当设备地区为土耳其或应用语言为土耳其语时，它仅在您点击观看视频之后才会启动；当您最新设备的 Google Play 商店国家为土耳其且我们的服务器已知悉时，不提供视频（见“匿名使用统计”和“广告”）。我们不会将您的消息用于广告。按目的列出的法律依据如下。在 GDPR 下：运行聊天服务、执行免费额度、保留角色的记忆、处理 Plus 购买和 Google 登录，依据合同履行（GDPR 第 6(1)(b) 条）；您的年龄段，依据法律义务和我们的正当利益（第 6(1)(c) 和 (f) 条）；运行和保护服务、处理举报、修复崩溃和防止滥用，依据我们的正当利益（第 6(1)(f) 条）；处理删除请求，依据我们答复这些请求的法律义务（第 6(1)(c) 条）；在欧洲经济区、英国和瑞士，匿名使用统计依据您的同意（第 6(1)(a) 条），您可随时撤回；关于广告，个性化广告依据通过 Google 同意平台（在其要求时）收集的同意，非个性化或受限广告、您选择观看后广告 SDK 的运行以及其他地区的广告，依据我们的正当利益（第 6(1)(f) 条）。在土耳其的 KVKK 下：运行聊天服务、Plus 购买和 Google 登录依据合同履行（第 5(2)(c) 条）；年龄段、答复请求以及法律要求的举报处理依据我们的法律义务（第 5(2)(ç) 条）和正当利益（第 5(2)(f) 条）；保护服务、修复崩溃、处理举报和防止滥用依据我们的正当利益（第 5(2)(f) 条）；广告（在提供的地方；对于土耳其商店国家，仅当我们的服务器不知道该国家时，此时适用此处所述的地区依据）依据我们的正当利益（第 5(2)(f) 条）；匿名使用统计依据您的明确同意（açık rıza），卡片会在向 PostHog 发送任何内容之前征求，您可随时在“设置”中撤回。当设备语言设置的地区为土耳其（不从 SIM 卡或位置读取）或应用语言为土耳其语时，应用将该设备视为位于土耳其。</p>
 
 <h2>安全检查（内容审核）</h2>
 <p>您发送的每条消息在角色作答之前，都会由自动分类器（一次对 Anthropic Claude 模型的调用）进行检查。如果某条消息要求应用不提供的内容（例如色情内容、仇恨内容、严重伤害的操作说明），则会被拒绝，且不会存储在我们的服务器上；该检查在失败时默认拒绝，因此如果检查不可用，消息不会被发送。如果某条消息表达了自我伤害的念头，则不会被拦截：角色会被告知要以关怀的方式回答，应用会显示一张包含您所在地区危机热线的支持卡片，我们会存储该消息并标记它触发了该卡片。我们在内部对此进行计数；我们公布的任何数字都只是计数，不含消息文本，也不含任何可识别您身份的信息。回复在生成时也会受到检查；违反规则的回复会被撤回，其文本不会被保存，但其中一部分可能已经出现在您的屏幕上。自动检查可能遗漏或出错。参见<a href="../crisis/">我们如何应对自我伤害风险</a>。</p>
@@ -82,21 +84,21 @@
 </ul>
 
 <h2>可选的 Google 登录</h2>
-<p>您可以关联自己的 Google 账户，让聊天记录、记忆和套餐跟随您到另一台设备。这是可选的；不登录，应用同样可用。该功能在 Android 上提供，暂不在 iOS 上提供。登录时，您的设备会把 Google 的登录令牌发送到我们的服务器，服务器用 Google 的公钥进行验证。我们只保存您的 Google 账户标识符（Google 分配的稳定编号），并与您的数据关联。我们不保存您的电子邮件地址或姓名，令牌也不会被存储或写入我们的日志。</p>
+<p>您可以关联自己的 Google 账户，让聊天记录、记忆和套餐跟随您到另一台设备。这是可选的；不登录，应用同样可用。该功能在 Android 上提供，暂不在 iOS 上提供。登录时，您的设备会把 Google 的登录令牌发送到我们的服务器，服务器用 Google 的公钥进行验证。我们的服务器只保存您的 Google 账户标识符（Google 分配的稳定编号），并与您的数据关联。我们的服务器不保存您的电子邮件地址或姓名，令牌也不会被存储或写入我们的日志。当您使用 Google 登录时，应用会仅在这台设备上记住该账户的姓名、电子邮件地址和 Google 账户标识符，以便提供一键“使用此账户继续”；应用不会把这份保存的副本发送到我们的服务器。它在退出登录后仍会保留；“清除本地数据”、删除您的账户或我们的服务器停用这台设备（服务器不再接受该设备，应用随后清除其本地数据）会将其移除。在“设置”中退出登录时，应用还会在同一条记录内、仅在这台设备上保留您回答的一份小快照：年龄区间（成年或青少年），而不是您输入的数字；您输入的姓名；您最后聊天的角色；以及您对匿名统计的选择。如果同一个 Google 账户在这台设备上再次登录，应用会恢复这些内容并直接打开聊天，不再重复询问，除非应用商店的年龄信号要求进行年龄步骤。保存的副本本身绝不会发送到我们的服务器或分析服务；恢复之后，应用会像完成年龄步骤后一样，把您的年龄区间登记到我们的服务器。在这台设备上“清除本地数据”、在这台设备上删除账户，或我们的服务器停用这台设备，会将它们与姓名、电子邮件和账户标识符一起移除。此后在这台设备上每一次成功的 Google 登录都会在不含快照的情况下重写该记录，为同一账户恢复这些内容的那次登录也一样；下一次退出登录会写入新的快照。已从同一账户退出的另一部手机，会保留自己的副本，直到在那里发生上述任一情形。未满 13 岁的年龄绝不会保存在这条记录中。在共用手机上，这些值不会显示在登录界面，但在这部手机上继续使用同一个 Google 账户的任何人都会取回它们。</p>
 <p>如果您在另一台已有匿名聊天记录的设备上登录，这些聊天记录不会迁移到您的账户。如果该设备上有聊天记录，应用会先警告您；您确认后，这些聊天记录会通过与账户删除相同的途径被删除，该设备随后使用您账户中的数据。您的免费额度和 Plus 套餐会先合并到您的账户。删除账户会同时删除与 Google 账户的关联（见“删除您的数据”）。</p>
 
 <h2>匿名使用统计</h2>
 <p>仅限成年人（见“如果您为 13 至 17 岁”）：如果您允许，应用会向 PostHog（欧盟云）发送匿名使用统计：简短的事件，例如应用被打开、您在此次安装中发出了第一条消息（只记录角色，不记录文字）、显示了每日额度页面或 Plus 页面，或完成了一次购买。每个事件只包含固定值、应用语言以及分析库的名称和版本；绝不包含您的消息、姓名、电子邮件或账户标识符，也不会建立个人画像。统计标识符是随机的，独立于您的设备 ID 和 Google 账户；“清除本地数据”和删除账户会将其从设备上删除。</p>
 <ul>
-  <li><strong>在欧洲经济区、英国和瑞士</strong>，以及应用无法判断您所在位置的任何地方，在您点击聊天界面卡片上的“允许”之前，不会向 PostHog 发送任何内容（“通过分享匿名使用统计帮助改进 Zonu AI，绝不包含您的消息。”）。</li>
+  <li><strong>在欧洲经济区、英国、瑞士和土耳其</strong>（当设备语言设置的地区为土耳其（不从 SIM 卡或位置读取）或应用语言为土耳其语时，应用将其视为位于土耳其），以及应用无法判断您所在位置的任何地方，在您点击聊天界面卡片上的“允许”之前，不会向 PostHog 发送任何内容（“通过分享匿名使用统计帮助改进 Zonu AI，绝不包含您的消息。”）。此后您可以在“设置”中关闭统计（“分享匿名使用统计”）。</li>
   <li><strong>其他地区</strong>，统计默认开启，您可以在“设置”中关闭（“分享匿名使用统计”）。</li>
   <li>关闭后，应用不再记录新事件。关闭前刚记录的少量事件仍可能被发送。您的选择保存在设备上；“清除本地数据”和删除账户不会重置它。</li>
   <li>与任何服务器一样，PostHog 在每次请求中都会收到您的 IP 地址。应用会关闭 PostHog 的位置查询，项目计划设置为丢弃该地址（该设置我们尚未确认）。PostHog 在我们使用的免费套餐中至少保存事件一年，之后不保证删除（posthog.com/docs/data/events-retention；posthog.com/pricing）。事件中没有任何可将其与您关联的内容，因此我们无法查找或删除某一个人的事件。</li>
 </ul>
 
 <h2>广告</h2>
-<p>免费用户从使用的第四天起、在提供该功能的国家或地区，可能被提供可选的激励视频，看完后可获得额外消息。Plus 用户永远不会被提供。视频通过 Google AdMob 投放。当每日额度页面向符合条件的免费用户展示视频选项，且 Google 的同意平台（UMP）允许广告请求时，应用会启动 Google 的广告 SDK 并提前加载一个视频，此时您尚未点击任何内容。在任何广告之前，应用会向 Google 的同意平台（UMP）询问您所在地区是否需要同意；在欧洲经济区、英国、瑞士以及 Google 消息被配置为要求同意的任何地方，只有当您点击观看视频时才会显示同意表单，之后您可在“设置”中重新打开（“广告隐私选项”）。Google 的广告 SDK 会读取设备和应用信息，包括 Android 广告 ID，具体以 Google 对 AdMob 的说明为准。对成年人，我们将广告内容分级设为 MA（成人受众）；对青少年，适用“如果您为 13 至 17 岁”中的设置。您看完视频后，Google 会向我们的服务器确认，我们只保存该确认的交易编号及其带来的消息数；我们添加到广告请求中的唯一内容是一个只有我们服务器能打开的一次性密封令牌（其中含加密的所有者编号）；我们不会以明文向 Google 发送任何账户标识符，也不会发送设备密钥。</p>
-<p>同意平台的检查可能在应用启动或您打开“设置”时运行，包括对从未看到广告的用户，这样应用才能知道适用哪些规则；该检查不会显示任何表单。</p>
+<p>免费用户从使用的第四天起、在提供该功能的国家或地区，可能被提供可选的激励视频，看完后可获得额外消息。Plus 用户永远不会被提供。视频通过 Google AdMob 投放。当每日额度页面向符合条件的免费用户展示视频选项，且 Google 的同意平台（UMP）允许广告请求时，应用会启动 Google 的广告 SDK 并提前加载一个视频，此时您尚未点击任何内容。当您最新设备的 Google Play 商店国家为土耳其且我们的服务器已知悉时，不提供激励视频：我们服务器的国家设置在那里将其关闭，因此这些用户的广告 SDK 不会启动。如果我们的服务器不知道商店国家，仍可能提供视频。在提供视频且设备地区为土耳其或应用语言为土耳其语的情况下，应用在每日上限界面不会做上述任何一件事：在您点击观看之前，没有同意检查、没有启动 SDK、没有广告请求，也没有提前加载视频。您点击后，应用会询问 Google 的同意平台（UMP），如果 UMP 要求则显示 Google 的同意表单，然后才启动 SDK、加载一个非个性化视频，并在加载完成后播放（期间显示加载状态）。如果您跳过某个视频，观看下一个视频需要再次点击。每次出现新的每日上限界面都需要单独点击一次；该选择不会被保存。Google 的广告 SDK 一旦启动，会一直运行到您关闭应用为止。在任何广告之前，应用会向 Google 的同意平台（UMP）询问您所在地区是否需要同意；在欧洲经济区、英国、瑞士以及 Google 消息被配置为要求同意的任何地方，只有当您点击观看视频时才会显示同意表单，之后您可在“设置”中重新打开（“广告隐私选项”）。Google 的广告 SDK 会读取设备和应用信息，包括 Android 广告 ID，具体以 Google 对 AdMob 的说明为准。对成年人，我们将广告内容分级设为 MA（成人受众）；对青少年，适用“如果您为 13 至 17 岁”中的设置。您看完视频后，Google 会向我们的服务器确认，我们只保存该确认的交易编号及其带来的消息数；我们添加到广告请求中的唯一内容是一个只有我们服务器能打开的一次性密封令牌（其中含加密的所有者编号）；我们不会以明文向 Google 发送任何账户标识符，也不会发送设备密钥。</p>
+<p>同意平台的检查可能在应用启动或您打开“设置”时运行，包括对从未看到广告的用户，这样应用才能知道适用哪些规则；该检查不会显示任何表单。当设备地区为土耳其或应用语言为土耳其语时，该检查不会在应用启动时或您打开“设置”时运行；它只在您点击观看视频时运行，“设置”中的“广告隐私选项”一行仅在该检查于同一会话中运行之后才会出现。</p>
 
 <h2>Plus 订阅</h2>
 <p>Plus 通过 Google Play 购买。我们的订阅服务 RevenueCat 会收到您的随机用户编号（我们服务器用于您数据的编号）以及 Google Play 报告的购买详情：产品、价格、商店、账单所在国家或地区、交易和订阅状态。它不会收到任何消息。我们的服务器保存您的套餐、到期时间、商店、账单所在国家或地区、免费试用是否已使用以及 RevenueCat 用户编号。<strong>删除账户不会取消 Google Play 订阅</strong>：请在 Google Play 的 <a href="https://play.google.com/store/account/subscriptions">play.google.com/store/account/subscriptions</a> 取消。删除账户后，RevenueCat 可能保留其自己的购买记录；它是否以及如何删除，是我们尚未确认的问题。</p>
@@ -107,12 +109,12 @@
   <tbody>
     <tr><td>Supabase</td><td>数据库和服务器函数</td><td>上文列出的所有内容，崩溃和错误报告（Sentry）除外。数据库位于欧盟（法兰克福）；函数在距调用方最近的区域运行，该区域可能在欧盟以外。Cloudflare 网络负责路由请求并处理您的 IP 地址。</td></tr>
     <tr><td>Anthropic（Claude API）</td><td>角色回复、安全检查和记忆提取</td><td>角色的指令、该对话中此前最近的最多八条消息、您的记忆块、应用所设置的语言以及您的新消息；记忆提取读取近期的消息对。Anthropic 在美国或其全球基础设施上处理这些内容；其自有 API 没有仅限欧盟的处理选项。Anthropic 的商业条款表示，其不会使用客户内容训练模型，并通常在 30 天内删除输入和输出（因滥用而被标记的内容可能保存更久）。</td></tr>
-    <tr><td>Sentry（Functional Software, Inc.，以 Sentry 名义经营，美国）</td><td>来自应用和服务器函数的崩溃和错误报告</td><td>本页所对应的应用版本的配置行为：错误类型及其在代码中发生的位置、应用版本以及设备和应用的技术细节。事件存储在 Sentry 的欧盟区域（法兰克福），免费套餐中保存 30 天。我们将其配置为不附带消息文本、截图或用户 ID，并使存储的事件中不含 IP 地址。数据传输适用 Sentry 的数据处理协议（欧盟—美国数据隐私框架和标准合同条款）。</td></tr>
+    <tr><td>Sentry（Functional Software, Inc.，以 Sentry 名义经营，美国）</td><td>来自应用和服务器函数的崩溃和错误报告</td><td>本页所对应的应用版本的配置行为：错误类型及其在代码中发生的位置、应用版本以及设备和应用的技术细节。事件存储在 Sentry 的欧盟区域（法兰克福），免费套餐中保存 30 天。我们将其配置为不附带消息文本、截图或用户 ID，并使存储的事件中不含 IP 地址。在 GDPR 下，数据传输适用 Sentry 的数据处理协议（欧盟—美国数据隐私框架和标准合同条款）。</td></tr>
     <tr><td>Resend</td><td>在安全或滥用阈值被突破时向开发者发送警报邮件，以及每日摘要</td><td>不含用户数据：邮件仅包含计数、角色 ID、类别和举报 ID，绝不含消息文本或备注。</td></tr>
     <tr><td>GitHub</td><td>托管这些网页，并保存我们每晚加密的数据库备份</td><td>网页：与任何网站托管方一样，GitHub 会收到您的浏览器为加载页面而发出的请求。备份：使用我们持有的密钥加密的文件，保存 28 天。</td></tr>
     <tr><td>Google Play</td><td>分发应用并处理 Plus 付款</td><td>我们会收到汇总的安装和崩溃统计数据。对于 Plus 购买，Google Play 按其自身条款保存付款和订阅记录。</td></tr>
     <tr><td>RevenueCat</td><td>Plus 的订阅管理</td><td>您的随机用户编号以及 Google Play 报告的购买详情（产品、价格、商店、账单所在国家或地区、交易和订阅状态）；不含消息。RevenueCat 将其存储在何处：尚未确认。</td></tr>
-    <tr><td>Google AdMob 和用户消息平台</td><td>面向免费用户的激励视频及广告同意</td><td>自 Google 广告 SDK 启动起（当每日上限界面向符合条件的免费用户提供视频时），而不仅是在您观看视频时，该 SDK 会收集并与 Google 共享您的 IP 地址（用于估算大致位置）、应用互动（如应用启动、点按和视频观看）、诊断信息以及包括 Android 广告 ID 在内的设备标识符，用于广告、分析和防欺诈；同意平台的地区检查。我们只会收到已看完视频的交易编号。</td></tr>
+    <tr><td>Google AdMob 和用户消息平台</td><td>面向免费用户的激励视频及广告同意</td><td>自 Google 广告 SDK 启动起（当每日上限界面向符合条件的免费用户提供视频时；当设备地区为土耳其或应用语言为土耳其语时，仅在您点击观看视频之后），而不仅是在您观看视频时，该 SDK 会收集并与 Google 共享您的 IP 地址（用于估算大致位置）、应用互动（如应用启动、点按和视频观看）、诊断信息以及包括 Android 广告 ID 在内的设备标识符，用于广告、分析和防欺诈；同意平台的地区检查。我们只会收到已看完视频的交易编号。</td></tr>
     <tr><td>PostHog（欧盟云）</td><td>匿名使用统计，仅在您允许或您所在地区的规则允许时</td><td>固定值事件、应用语言和随机的统计标识符；您的 IP 地址随每次请求到达，并计划设置为丢弃（设置尚未确认）。在免费套餐中至少保存一年。</td></tr>
     <tr><td>Google（登录）</td><td>可选登录</td><td>Google 在您的设备上处理登录；我们的服务器收到 Google 的令牌，只保存账户标识符。</td></tr>
   </tbody>
@@ -120,10 +122,10 @@
 <p>本网站不使用 cookie、跟踪脚本或外部字体。删除页面和举报页面各自运行一小段自带的脚本，仅用于发送您填写的表单。</p>
 
 <h2>向欧盟以外的传输</h2>
-<p>主要数据位于法兰克福。Google 和 Supabase 的函数运行环境可能在其他国家处理数据，Anthropic 在美国或其全球基础设施上处理消息内容，Sentry 是一家美国公司，将事件存储在欧盟。每项传输所采用的机制：[需律师在发布前确认]。RevenueCat、PostHog 和 Google 的广告服务按其自身条款处理数据（各自存储在何处：尚未确认）。</p>
+<p>主要数据位于法兰克福。Google 和 Supabase 的函数运行环境可能在其他国家处理数据，Anthropic 在美国或其全球基础设施上处理消息内容，Sentry 是一家美国公司，将事件存储在欧盟。GDPR 下每项传输所采用的机制：对 Anthropic，是其数据处理条款中的标准合同条款；对其他服务提供方，是各自公布的传输条款（我们尚未逐一确认并列出各自的机制）。RevenueCat、PostHog 和 Google 的广告服务按其自身条款处理数据（各自存储在何处：尚未确认）。</p>
 
 <h2>在您的设备上</h2>
-<p>应用在应用私有存储空间中保存您的聊天内容的本地副本和您的设备密钥，该空间不包含在设备备份之内。在“设置”中选择“清除本地数据”会从设备上删除这两者。这不会删除我们服务器上的副本；如需删除，请使用账户删除。</p>
+<p>应用在应用私有存储空间中保存您的聊天内容的本地副本和您的设备密钥，该空间不包含在设备备份之内。在“设置”中选择“清除本地数据”会从设备上删除这两者。这不会删除我们服务器上的副本；如需删除，请使用账户删除。应用还会仅在本设备上保存您登录的 Google 账户的姓名、电子邮件地址和 Google 账户标识符；它们在退出登录后仍会保留；“清除本地数据”、账户删除或我们的服务器停用本设备会将其从本设备移除，此后的 Google 登录会在不含退出登录快照的情况下重写该记录。在“设置”中退出登录时，该记录还会保留您回答的一份小快照（见上文）。</p>
 
 <h2>我们保存多长时间，以及删除您的数据</h2>
 <p>对话会一直保存，直到您将其删除。您可以在应用中删除您的账户和数据（设置 → 删除账号和数据）；如果您已没有该应用，可使用<a href="../delete/">删除页面</a>。在应用中删除会立即生效：应用将停止使用该身份、清除其本地副本，并且数据会在 24 小时内从我们的在线数据库中移除。加密备份在 28 天后过期，因此在应用中的删除总计在 30 天内完成。对于在删除页面提出的请求，我们会在收到有效请求后 30 天内处理，此后适用相同的在线数据库和备份时限。上述两种情形的例外：</p>
@@ -141,7 +143,7 @@
 <p>本应用面向 13 岁及以上的用户，没有面向更小儿童的模式。如果您认为有 13 岁以下的儿童在使用本应用，请写信至上述联系地址，我们将删除我们能够关联到该未成年人的数据。陪伴型聊天机器人可能不适合部分未成年人。</p>
 
 <h2>您的权利</h2>
-<p>您可以通过写信至上述联系地址，请求获取您的数据副本或删除您的数据，并可以反对对其的处理。没有应用时，您需按删除页面所述，用设备 ID 表明身份；如果您使用 Google 登录且已不再拥有该应用，请发送您之前记下的设备 ID，或重新安装应用、使用 Google 登录并在“设置 → 设备 ID”中查看设备 ID（或在应用内删除）；网页请求由我们人工处理。我们会在收到请求后一个月内答复（GDPR 第 12(3) 条）；对于复杂或数量众多的请求，期限最多可再延长两个月，我们会告知原因。依据土耳其 KVKK 提出的请求，将在 30 天内答复（KVKK 第 13 条）。您也可以向您当地的数据保护机构投诉。您所在国家的其他权利：[需律师在发布前确认]。</p>
+<p>您可以通过写信至上述联系地址，请求获取您的数据副本或删除您的数据，并可以反对对其的处理。没有应用时，您需按删除页面所述，用设备 ID 表明身份；如果您使用 Google 登录且已不再拥有该应用，请发送您之前记下的设备 ID，或重新安装应用、使用 Google 登录并在“设置 → 设备 ID”中查看设备 ID（或在应用内删除）；网页请求由我们人工处理。我们会在收到请求后一个月内答复（GDPR 第 12(3) 条）；对于复杂或数量众多的请求，期限最多可再延长两个月，我们会告知原因。依据土耳其 KVKK 提出的请求，将在 30 天内答复（KVKK 第 13 条）。您也可以向您当地的数据保护机构投诉。适用 GDPR 时，您还享有更正权、限制处理权，以及对您提供给我们的数据的可携带权（GDPR 第 16、18 和 20 条）。依据土耳其 KVKK 第 11 条，您可以询问我们是否处理您的数据，要求提供信息（包括数据提供给了谁）、更正和删除，对仅由自动化分析产生的对您不利的结果提出异议，并就违法处理造成的损失要求赔偿；如果我们拒绝您的请求、您认为我们的答复不充分或我们未在期限内答复，您可以向个人数据保护委员会投诉（KVKK 第 14 条）。如果您所在的国家赋予您其他权利，这些权利适用于同样的请求：请写信给我们，我们会以同样方式处理。</p>
 
 <h2>变更</h2>
 <p>如果本政策发生变更，顶部的日期也会随之变更。</p>
