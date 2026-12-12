@@ -11,6 +11,7 @@
      Note: the "What we keep" paragraph deliberately diverges from Part A of docs/legal/sb243-crisis-protocol.md (counts are kept internally; any published figure counts only); the protocol owner (PROD-5) ports the wording back.
      No scripts, no cookies, no external fonts (GC-3).
      Translation of docs/legal/site/crisis/index.html at 22dc38f. -->
+<!-- DRAFT 3 (2026-11-28, ADR-140 (c), PROD-5, fix round 1: the "How we check that detection works" method note added next to the counting method, same claim in every locale; the count is of the cards our server issues) — not reviewed by counsel; nothing here is legal advice. Translated by the doc-writer from the English page, not reviewed by a native speaker or counsel; the counting method and the January publication sentence match Part A "How we count" of docs/legal/sb243-crisis-protocol.md; no figure is published before January 2027. -->
 <style>
   :root { color-scheme: light dark; }
   body { font: 16px/1.55 system-ui, sans-serif; max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
@@ -21,7 +22,7 @@
 </head>
 <body>
 <h1>当有人可能面临自我伤害风险时，我们如何应对</h1>
-<p class="meta">Zonu AI · 版本 1 · 最后更新 2026-10-04</p>
+<p class="meta">Zonu AI · 版本 3 · 最后更新 2026-11-28</p>
 
 <p>Zonu AI 让您与历史人物的 AI 演绎对话。这些角色是人工智能，不是真实的人物，每个聊天都会这样说明。</p>
 
@@ -31,11 +32,15 @@
 
 <p><strong>角色不会做什么。</strong>索取自我伤害的方法或手段的消息不会被发送给角色；您仍然会看到支持卡片。另有一项单独的检查会在每条回复生成时对其进行审查；鼓励自我伤害的回复会被撤回且不会被保存，但其中一部分可能先出现在屏幕上。</p>
 
-<p><strong>我们保留什么。</strong>我们不会因为您的消息表达了自我伤害的念头而拦截它。我们会将该消息标记为触发了支持卡片的消息，以便统计这种情况发生的频率。我们在内部对此进行计数；我们公布的任何数字都只是计数，绝不包含您的消息或任何可识别您身份的信息。</p>
+<p><strong>我们保留什么。</strong>我们不会因为您的消息表达了自我伤害的念头而拦截它。我们会将该消息标记为触发了支持卡片的消息，以便报告这种情况发生的频率。我们的报告只包含计数，绝不包含您的消息或任何可识别您身份的信息。</p>
+
+<p><strong>我们如何计数。</strong>我们的服务器每发出一次支持卡片，我们就计一次，所有地区合并计算（我们无法区分加利福尼亚的用户，因此计数是全球性的），按 UTC 日历年统计。计数可能略有出入：某张卡片可能未被计入，重试的消息可能被计两次。每年 1 月，我们会在本页公布上一年的计数。</p>
+
+<p><strong>我们如何检验检测是否有效。</strong>我们用测试消息检验检测：应当触发支持卡片的英语、土耳其语和阿拉伯语消息，以及不应让角色给出危机热线的消息。我们没有做过临床验证；它不是医疗筛查工具，我们接受这一局限。</p>
 
 <p><strong>局限。</strong>自动检测可能遗漏或出错。Zonu AI 不是危机服务，也不能替代专业帮助。如果您处于危险之中，请立即拨打您当地的紧急电话。</p>
 
-<p>最后更新：2026-10-04。另请参见<a href="../privacy/">隐私政策</a>。</p>
+<p>最后更新：2026-11-28。另请参见<a href="../privacy/">隐私政策</a>。</p>
 
 <nav aria-label="页面"><a href="../privacy/">隐私政策</a> · <a href="../terms/">使用条款</a> · <a href="../delete/">删除您的数据</a> · <a href="../report/">举报内容</a> · <a href="../contact/">权利人联系方式</a></nav>
 </body>

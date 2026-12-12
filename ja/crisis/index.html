@@ -11,6 +11,7 @@
      the AI disclosure, or a counsel answer.
      Note: the "What we keep" paragraph deliberately diverges from Part A of docs/legal/sb243-crisis-protocol.md (counts are kept internally; any published figure counts only); the protocol owner (PROD-5) ports the wording back.
      No scripts, no cookies, no external fonts (GC-3). -->
+<!-- DRAFT 3 (2026-11-28, ADR-140 (c), PROD-5, fix round 1: the "How we check that detection works" method note added next to the counting method, same claim in every locale; the count is of the cards our server issues) — not reviewed by counsel; nothing here is legal advice. Translated by the doc-writer from the English page, not reviewed by a native speaker or counsel; the counting method and the January publication sentence match Part A "How we count" of docs/legal/sb243-crisis-protocol.md; no figure is published before January 2027. -->
 <style>
   :root { color-scheme: light dark; }
   body { font: 16px/1.55 system-ui, sans-serif; max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
@@ -21,7 +22,7 @@
 </head>
 <body>
 <h1>自傷のリスクがある方がいる場合の当社の対応</h1>
-<p class="meta">Zonu AI · バージョン 1 · 最終更新 2026-10-04</p>
+<p class="meta">Zonu AI · バージョン 3 · 最終更新 2026-11-28</p>
 
 <p>Zonu AI では、歴史上の人物を AI で描いたキャラクターと会話できます。キャラクターは人工知能であり、実在の人物ではありません。すべてのチャットにその旨が表示されます。</p>
 
@@ -31,11 +32,15 @@
 
 <p><strong>キャラクターがしないこと。</strong>自傷の方法や手段を求めるメッセージは、キャラクターには送られませんが、サポートカードは表示されます。別のチェックが、各返信が作成される過程で確認します。自傷を助長する返信は取り下げられて保存されませんが、先にその一部が画面に表示されることがあります。</p>
 
-<p><strong>当社が保持するもの。</strong>当社は、自傷の考えを表しているというだけの理由でお客様のメッセージをブロックすることはしません。そのメッセージに、サポートカードのきっかけとなったことを示す印を付けます。これは、どのくらいの頻度で起きているかを集計するためです。これらは社内で件数として集計しています。当社が公表する数値は、件数のみであり、お客様のメッセージや個人を特定できる情報は含みません。</p>
+<p><strong>当社が保持するもの。</strong>当社は、自傷の考えを表しているというだけの理由でお客様のメッセージをブロックすることはしません。そのメッセージに、サポートカードのきっかけとなったことを示す印を付けます。これは、どのくらいの頻度で起きているかを報告するためです。当社の報告には件数のみが含まれ、お客様のメッセージや個人を特定できる情報は含まれません。</p>
+
+<p><strong>集計の方法。</strong>当社のサーバーがサポートカードを発行するたびに1回と数えます。すべての地域をまとめて数えます（カリフォルニア州の利用者を区別できないため、件数は全世界のものです）。集計は UTC の暦年ごとです。件数には多少の誤差があり得ます。カードが集計されない場合や、再送されたメッセージが2回数えられる場合があります。毎年1月に、前年の件数をこのページで公表します。</p>
+
+<p><strong>検知が機能していることの確認方法。</strong>検知はテスト用メッセージで検証しています。サポートカードにつながるべき英語・トルコ語・アラビア語のメッセージと、キャラクターに危機対応窓口を案内させてはならないメッセージです。臨床的な検証は行っておらず、医療用のスクリーニングツールではありません。この限界を認めています。</p>
 
 <p><strong>限界。</strong>自動検知には見落としや誤りがありえます。Zonu AI は危機対応サービスではなく、専門的な支援の代わりにもなりません。身の危険がある場合は、今すぐお住まいの地域の緊急通報番号にご連絡ください。</p>
 
-<p>最終更新:2026-10-04。<a href="../privacy/">プライバシーポリシー</a>もご覧ください。</p>
+<p>最終更新:2026-11-28。<a href="../privacy/">プライバシーポリシー</a>もご覧ください。</p>
 
 <nav aria-label="ページ"><a href="../privacy/">プライバシーポリシー</a> · <a href="../terms/">利用規約</a> · <a href="../delete/">データを削除する</a> · <a href="../report/">コンテンツを報告する</a> · <a href="../contact/">権利者向け連絡先</a></nav>
 </body>

@@ -10,6 +10,7 @@
      the AI disclosure, or a counsel answer.
      Note: the "What we keep" paragraph deliberately diverges from Part A of docs/legal/sb243-crisis-protocol.md (counts are kept internally; any published figure counts only); the protocol owner (PROD-5) ports the wording back.
      No scripts, no cookies, no external fonts (GC-3). -->
+<!-- DRAFT 3 (2026-11-28, ADR-140 (c), PROD-5, fix round 1: the "How we check that detection works" method note added next to the counting method, same claim in every locale; the count is of the cards our server issues) — not reviewed by counsel; nothing here is legal advice. The counting method and the January publication sentence match Part A "How we count" of docs/legal/sb243-crisis-protocol.md; no figure is published before January 2027. -->
 <style>
   :root { color-scheme: light dark; }
   body { font: 16px/1.55 system-ui, sans-serif; max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
@@ -20,7 +21,7 @@
 </head>
 <body>
 <h1>How we respond when someone may be at risk of self-harm</h1>
-<p class="meta">Zonu AI · version 1 · last updated 2026-10-04</p>
+<p class="meta">Zonu AI · version 3 · last updated 2026-11-28</p>
 
 <p>Zonu AI lets you talk with AI portrayals of historical figures. The characters are artificial intelligence, not real people, and every chat says so.</p>
 
@@ -30,11 +31,15 @@
 
 <p><strong>What the characters will not do.</strong> A message that asks for methods or means of self-harm is not sent to the character; you still see the support card. A separate check reviews each reply as it is written; a reply that encourages self-harm is withdrawn and not saved, but part of it may appear on screen first.</p>
 
-<p><strong>What we keep.</strong> We do not block your message because it expresses thoughts of self-harm. We mark the message as one that triggered a support card, so that we can count how often this happens. We count these internally; any figure we publish will be counts only, never your messages or anything that identifies you.</p>
+<p><strong>What we keep.</strong> We do not block your message because it expresses thoughts of self-harm. We mark the message as one that triggered a support card, so that we can report how often this happens. Our reports will contain counts only, never your messages or anything that identifies you.</p>
+
+<p><strong>How we count.</strong> We count each time our server issues the support card, in every region together (we cannot tell California users apart, so the count is global), per calendar year in UTC. The count can be slightly off: a card may go uncounted, and a retried message may be counted twice. Each January we publish the previous year's count on this page.</p>
+
+<p><strong>How we check that detection works.</strong> We test detection with test messages: messages in English, Turkish and Arabic that must lead to a support card, and messages that must not lead a character to give a crisis line. We have not validated it clinically; it is not a medical screening tool, and we accept that limit.</p>
 
 <p><strong>Limits.</strong> Automated detection can miss things or get them wrong. Zonu AI is not a crisis service or a substitute for professional help. If you are in danger, contact your local emergency number now.</p>
 
-<p>Last updated: 2026-10-04. See also the <a href="../privacy/">privacy policy</a>.</p>
+<p>Last updated: 2026-11-28. See also the <a href="../privacy/">privacy policy</a>.</p>
 
 <nav aria-label="Pages"><a href="../privacy/">Privacy policy</a> · <a href="../terms/">Terms</a> · <a href="../delete/">Delete your data</a> · <a href="../report/">Report content</a> · <a href="../contact/">Rights-holder contact</a></nav>
 </body>

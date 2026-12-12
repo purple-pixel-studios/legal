@@ -11,6 +11,7 @@
      the AI disclosure, or a counsel answer.
      Note: the "What we keep" paragraph deliberately diverges from Part A of docs/legal/sb243-crisis-protocol.md (counts are kept internally; any published figure counts only); the protocol owner (PROD-5) ports the wording back.
      No scripts, no cookies, no external fonts (GC-3). -->
+<!-- DRAFT 3 (2026-11-28, ADR-140 (c), PROD-5, fix round 1: the "How we check that detection works" method note added next to the counting method, same claim in every locale; the count is of the cards our server issues) — not reviewed by counsel; nothing here is legal advice. Translated by the doc-writer from the English page, not reviewed by a native speaker or counsel; the counting method and the January publication sentence match Part A "How we count" of docs/legal/sb243-crisis-protocol.md; no figure is published before January 2027. -->
 <style>
   :root { color-scheme: light dark; }
   body { font: 16px/1.55 system-ui, sans-serif; max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
@@ -21,7 +22,7 @@
 </head>
 <body>
 <h1>Birinin kendine zarar verme riski altında olabileceği durumlarda nasıl yanıt veriyoruz</h1>
-<p class="meta">Zonu AI · sürüm 1 · son güncelleme 2026-10-04</p>
+<p class="meta">Zonu AI · sürüm 3 · son güncelleme 2026-11-28</p>
 
 <p>Zonu AI, tarihî şahsiyetlerin yapay zekâ canlandırmalarıyla konuşmanızı sağlar. Karakterler yapay zekâdır, gerçek kişiler değildir ve her sohbet bunu belirtir.</p>
 
@@ -31,11 +32,15 @@
 
 <p><strong>Karakterlerin yapmayacakları.</strong> Kendine zarar verme yöntemlerini veya araçlarını isteyen bir mesaj karaktere gönderilmez; destek kartını yine de görürsünüz. Ayrı bir kontrol, her yanıtı yazılırken inceler; kendine zarar vermeyi teşvik eden bir yanıt geri çekilir ve kaydedilmez, ancak bir kısmı önce ekranda görünebilir.</p>
 
-<p><strong>Ne saklıyoruz.</strong> Kendine zarar verme düşüncelerini dile getirdiği için mesajınızı engellemiyoruz. Bunun ne sıklıkla olduğunu sayabilmek için mesajı, bir destek kartını tetiklediğini belirten bir işaretle işaretliyoruz. Bunları dahilî olarak sayarız; yayımlayacağımız her rakam yalnızca sayılardan oluşur, mesajlarınızı veya sizi tanımlayan hiçbir şeyi asla içermez.</p>
+<p><strong>Ne saklıyoruz.</strong> Kendine zarar verme düşüncelerini dile getirdiği için mesajınızı engellemiyoruz. Bunun ne sıklıkla olduğunu raporlayabilmek için mesajı, bir destek kartını tetiklediğini belirten bir işaretle işaretliyoruz. Raporlarımız yalnızca sayılardan oluşur, mesajlarınızı veya sizi tanımlayan hiçbir şeyi asla içermez.</p>
+
+<p><strong>Nasıl sayıyoruz.</strong> Sunucumuzun destek kartını ilettiği her seferi, tüm bölgeler birlikte sayarız (Kaliforniya'daki kullanıcıları ayırt edemediğimiz için sayı küreseldir); sayım UTC'ye göre takvim yılı başınadır. Sayım biraz hatalı olabilir: bir kart sayılmayabilir ve yeniden denenen bir mesaj iki kez sayılabilir. Her Ocak ayında önceki yılın sayısını bu sayfada yayımlarız.</p>
+
+<p><strong>Tespitin çalıştığını nasıl denetliyoruz.</strong> Tespiti test mesajlarıyla sınarız: destek kartına yol açması gereken İngilizce, Türkçe ve Arapça mesajlar ile bir karakterin kriz hattı vermesine yol açmaması gereken mesajlar. Klinik olarak doğrulamadık; tıbbi bir tarama aracı değildir ve bu sınırı kabul ediyoruz.</p>
 
 <p><strong>Sınırlar.</strong> Otomatik algılama bir şeyi gözden kaçırabilir veya yanlış anlayabilir. Zonu AI bir kriz hizmeti veya profesyonel yardımın yerine geçen bir şey değildir. Tehlikedeyseniz hemen yerel acil durum numaranızı arayın.</p>
 
-<p>Son güncelleme: 2026-10-04. Ayrıca <a href="../privacy/">gizlilik politikasına</a> bakın.</p>
+<p>Son güncelleme: 2026-11-28. Ayrıca <a href="../privacy/">gizlilik politikasına</a> bakın.</p>
 
 <nav aria-label="Sayfalar"><a href="../privacy/">Gizlilik politikası</a> · <a href="../terms/">Kullanım koşulları</a> · <a href="../delete/">Verilerinizi silin</a> · <a href="../report/">İçerik bildirin</a> · <a href="../contact/">Hak sahibi iletişimi</a></nav>
 </body>

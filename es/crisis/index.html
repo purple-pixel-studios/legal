@@ -11,6 +11,7 @@
      the AI disclosure, or a counsel answer.
      Note: the "What we keep" paragraph deliberately diverges from Part A of docs/legal/sb243-crisis-protocol.md (counts are kept internally; any published figure counts only); the protocol owner (PROD-5) ports the wording back.
      No scripts, no cookies, no external fonts (GC-3). -->
+<!-- DRAFT 3 (2026-11-28, ADR-140 (c), PROD-5, fix round 1: the "How we check that detection works" method note added next to the counting method, same claim in every locale; the count is of the cards our server issues) — not reviewed by counsel; nothing here is legal advice. Translated by the doc-writer from the English page, not reviewed by a native speaker or counsel; the counting method and the January publication sentence match Part A "How we count" of docs/legal/sb243-crisis-protocol.md; no figure is published before January 2027. -->
 <style>
   :root { color-scheme: light dark; }
   body { font: 16px/1.55 system-ui, sans-serif; max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
@@ -21,7 +22,7 @@
 </head>
 <body>
 <h1>Cómo respondemos cuando alguien puede estar en riesgo de autolesión</h1>
-<p class="meta">Zonu AI · versión 1 · última actualización 2026-10-04</p>
+<p class="meta">Zonu AI · versión 3 · última actualización 2026-11-28</p>
 
 <p>Zonu AI le permite conversar con representaciones de personajes históricos creadas por inteligencia artificial. Los personajes son inteligencia artificial, no personas reales, y cada chat lo indica.</p>
 
@@ -31,11 +32,15 @@
 
 <p><strong>Lo que los personajes no harán.</strong> Un mensaje que solicita métodos o medios de autolesión no se envía al personaje; usted sigue viendo la tarjeta de apoyo. Una comprobación aparte revisa cada respuesta a medida que se redacta; una respuesta que fomenta la autolesión se retira y no se guarda, pero una parte puede aparecer antes en la pantalla.</p>
 
-<p><strong>Qué conservamos.</strong> No bloqueamos su mensaje por expresar pensamientos de autolesión. Marcamos el mensaje como uno que activó una tarjeta de apoyo, para poder contar con qué frecuencia ocurre. Contamos estos casos internamente; cualquier cifra que publiquemos serán solo recuentos, nunca sus mensajes ni nada que le identifique.</p>
+<p><strong>Qué conservamos.</strong> No bloqueamos su mensaje por expresar pensamientos de autolesión. Marcamos el mensaje como uno que activó una tarjeta de apoyo, para poder informar con qué frecuencia ocurre. Nuestros informes contendrán solo recuentos, nunca sus mensajes ni nada que le identifique.</p>
+
+<p><strong>Cómo contamos.</strong> Contamos cada vez que nuestro servidor emite la tarjeta de apoyo, en todas las regiones juntas (no podemos distinguir a los usuarios de California, así que el recuento es global), por año natural en UTC. El recuento puede ser ligeramente inexacto: una tarjeta puede quedar sin contar y un mensaje reintentado puede contarse dos veces. Cada enero publicamos en esta página el recuento del año anterior.</p>
+
+<p><strong>Cómo comprobamos que la detección funciona.</strong> Probamos la detección con mensajes de prueba: mensajes en inglés, turco y árabe que deben dar lugar a una tarjeta de apoyo, y mensajes que no deben hacer que un personaje facilite una línea de crisis. No la hemos validado clínicamente; no es una herramienta de cribado médico, y aceptamos ese límite.</p>
 
 <p><strong>Límites.</strong> La detección automática puede pasar por alto cosas o equivocarse. Zonu AI no es un servicio de crisis ni un sustituto de la ayuda profesional. Si se encuentra en peligro, contacte ahora con su número local de emergencias.</p>
 
-<p>Última actualización: 2026-10-04. Véase también la <a href="../privacy/">política de privacidad</a>.</p>
+<p>Última actualización: 2026-11-28. Véase también la <a href="../privacy/">política de privacidad</a>.</p>
 
 <nav aria-label="Páginas"><a href="../privacy/">Política de privacidad</a> · <a href="../terms/">Condiciones</a> · <a href="../delete/">Eliminar sus datos</a> · <a href="../report/">Denunciar contenido</a> · <a href="../contact/">Contacto para titulares de derechos</a></nav>
 </body>
